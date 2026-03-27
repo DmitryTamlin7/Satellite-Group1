@@ -3,6 +3,12 @@ package satellite;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import satellite.domain.CommunicationSatellite;
+import satellite.domain.EnergySystem;
+import satellite.domain.ImagingSatelite;
+import satellite.domain.SatelliteConstellation;
+import satellite.repository.ConstellationRepository;
+import satellite.service.ConstellationService;
 
 public class ConstellationServiceTest {
 

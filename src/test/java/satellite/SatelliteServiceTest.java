@@ -5,6 +5,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import satellite.domain.CommunicationSatellite;
+import satellite.domain.Satellite;
+import satellite.domain.SatelliteType;
+import satellite.exeption.SpaceOperationException;
+import satellite.factory.CommunicationSatelliteParam;
+import satellite.factory.SatelliteParam;
+import satellite.service.SatelliteService;
 
 @SpringBootTest(classes = Main.class)
 public class SatelliteServiceTest {

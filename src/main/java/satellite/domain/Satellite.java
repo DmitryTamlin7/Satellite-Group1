@@ -1,0 +1,57 @@
+package satellite.domain;
+
+
+import lombok.Data;
+
+@Data
+public abstract class Satellite{
+    private String name;
+    protected SatelliteState state;
+    protected EnergySystem energy;
+
+    public Satellite(String name, EnergySystem energy) {
+        this.name = name;
+        this.energy = energy;
+        this.state = new SatelliteState();
+    }
+
+
+    public boolean activate(){
+        if (!energy.isCriticleLevel()){
+            state.activate();
+            return true;
+        }
+        return false;
+    }
+
+    public void deactivate(){
+        state.deactivate();
+    }
+
+    protected void consumeEnergy(double amount){
+        energy.consumeBattery(amount);
+        if (energy.isCriticleLevel()){
+            deactivate();
+        }
+    }
+
+    protected abstract void performMission();
+
+    public double getBatteryLevel() {
+        return energy.getBatteryLevel();
+    }
+
+    public Boolean isActive() {
+        return state.isActive();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s (Заряд: %d%%)", name, (int)(getBatteryLevel() * 100));
+    }
+
+    public String getBaseDetails() {
+        return String.format("name='%s', isActive=%s, batteryLevel=%.2f",
+                name, state.isActive(), energy.getBatteryLevel());
+    }
+}

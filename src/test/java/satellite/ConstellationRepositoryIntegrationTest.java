@@ -5,6 +5,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import satellite.domain.Satellite;
+import satellite.domain.SatelliteConstellation;
+import satellite.factory.CommunicationSatelliteParam;
+import satellite.factory.SatelliteParam;
+import satellite.repository.ConstellationRepository;
+import satellite.service.ConstellationService;
+import satellite.service.SatelliteService;
 
 @SpringBootTest(classes = Main.class)
 public class ConstellationRepositoryIntegrationTest {

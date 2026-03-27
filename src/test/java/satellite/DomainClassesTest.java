@@ -3,6 +3,8 @@ package satellite;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import satellite.domain.CommunicationSatellite;
+import satellite.domain.EnergySystem;
 
 public class DomainClassesTest {
     private EnergySystem createEnergy(double level, double critical) {

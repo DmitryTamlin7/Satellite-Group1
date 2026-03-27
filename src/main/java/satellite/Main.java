@@ -3,6 +3,12 @@ package satellite;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
+import satellite.domain.Satellite;
+import satellite.factory.CommunicationSatelliteParam;
+import satellite.factory.ImagingSatelliteParam;
+import satellite.repository.ConstellationRepository;
+import satellite.service.ConstellationService;
+import satellite.service.SatelliteService;
 
 @SpringBootApplication
 public class Main {

@@ -6,6 +6,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import satellite.domain.EnergySystem;
+import satellite.domain.ImagingSatelite;
+import satellite.domain.SatelliteConstellation;
+import satellite.repository.ConstellationRepository;
+import satellite.service.ConstellationService;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;

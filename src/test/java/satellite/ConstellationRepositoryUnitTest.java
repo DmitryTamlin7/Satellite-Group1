@@ -3,6 +3,8 @@ package satellite;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
+import satellite.domain.SatelliteConstellation;
+import satellite.repository.ConstellationRepository;
 
 import java.util.Map;
 
