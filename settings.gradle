@@ -1,1 +1,3 @@
 rootProject.name = 'SateliteGroup'
+
+include 'mission-scheduler'

@@ -60,7 +60,20 @@ public class ConstellationService {
         }
     }
 
-
-
-
+    public void removeSatellite(String conName, String satName){
+        var constelation = repository.getConstellation(conName);
+        if (constelation == null){
+            throw new RuntimeException("Нет группировки с таким названием");
+        }
+        boolean removed = constelation.getSatelites().removeIf(s -> s.getName().equals(satName));
+        if (removed) {
+            System.out.printf(" Спутник %s успешно выведен из состава группировки %s\n",
+                    satName, conName);
+        } else {
+            System.out.printf("Спутник %s не найден в группировке %s\n",
+                    satName, conName);
+            throw new RuntimeException("Спутник не найден");
+        }
+        System.out.println("Спутник " + satName + " выведен из эксплуатации в " + conName);
+    }
 }

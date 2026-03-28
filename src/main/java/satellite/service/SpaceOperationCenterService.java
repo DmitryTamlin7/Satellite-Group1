@@ -32,6 +32,18 @@ public class SpaceOperationCenterService {
         constellationService.executeConstellationMission(request.getConstellationName());
     }
 
+    public void createConstellation(String name){
+        constellationService.createAndSaveConstellation(name);
+    }
+
+    public void getSystemStatus(String name){
+        constellationService.showConstellationStatus(name);
+    }
+
+    public void removeSatellite(String conName, String satName){
+        constellationService.removeSatellite(conName, satName);
+    }
+
     public void quicStart(String name, SatelliteParam param){
         constellationService.createAndSaveConstellation(name);
         addSatellite(new AddSatelliteRequest(name, param));
