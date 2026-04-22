@@ -8,6 +8,7 @@ import satellite.aspect.LogExecutionTime;
 import satellite.dto.MissionRequest;
 import satellite.domain.Satellite;
 import satellite.factory.SatelliteParam;
+import satellite.repository.ConstellationRepository;
 
 /**
  Сервис по добавлению спутников в группировку + исполенние работ всех миссий представляет собой
@@ -19,6 +20,7 @@ import satellite.factory.SatelliteParam;
 public class SpaceOperationCenterService {
     private final ConstellationService constellationService;
     private final SatelliteServiceImpl satelliteService;
+    private final ConstellationRepository repository;
 
     @LogExecutionTime
     public void addSatellite(AddSatelliteRequest request){
@@ -36,8 +38,10 @@ public class SpaceOperationCenterService {
         constellationService.createAndSaveConstellation(name);
     }
 
-    public void getSystemStatus(String name){
-        constellationService.showConstellationStatus(name);
+    public void getSystemStatus(String name) {
+        repository.findByName(name)
+                .ifPresentOrElse(constellationService::showConstellationStatus,
+                        () -> System.out.println("Группировка не найдена"));
     }
 
     public void removeSatellite(String conName, String satName){

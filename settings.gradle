@@ -1,3 +1,5 @@
-rootProject.name = 'SateliteGroup'
+rootProject.name = 'SatelliteGroup'
 
 include 'mission-scheduler'
+
+

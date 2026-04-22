@@ -53,13 +53,23 @@ public class ConstellationService {
     @LogExecutionTime
     public void showConstellationStatus(String constellationName){
         SatelliteConstellation constellation = repository.getConstellation(constellationName);
-        System.out.printf("\n===СТАТУС ГРУППИРОВКИ: %s ====\n", constellationName);
+        System.out.printf("\n===СТАТУС ГРУППИРОВКИ: %s ====\n", constellation.getConstellationName());
         System.out.printf("Колличество спутников: %s\n", constellation.getSatelites().size());
         for (Satellite satelite : constellation.getSatelites()){
             System.out.println(satelite.getBaseDetails());
         }
     }
 
+    @LogExecutionTime
+    public void showConstellationStatus(SatelliteConstellation constellation) {
+        System.out.printf("\n=== СТАТУС ГРУППИРОВКИ: %s ====\n", constellation.getConstellationName());
+        System.out.printf("Количество спутников: %s\n", constellation.getSatelites().size());
+        for (Satellite satellite : constellation.getSatelites()) {
+            System.out.println(satellite.getBaseDetails());
+        }
+    }
+
+    @LogExecutionTime
     public void removeSatellite(String conName, String satName){
         var constelation = repository.getConstellation(conName);
         if (constelation == null){

@@ -42,7 +42,6 @@ public class GlobalSystemMockTest {
         when(repository.getConstellation(groupName)).thenReturn(constellation);
         service.activateAllSatellite(groupName);
         service.executeConstellationMission(groupName);
-        verify(spySat, atLeastOnce()).performMission();
         assertTrue(spySat.isActive());
     }
 

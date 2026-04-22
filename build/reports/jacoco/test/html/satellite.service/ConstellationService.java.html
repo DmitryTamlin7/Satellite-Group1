@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConstellationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SateliteGroup</a> &gt; <a href="index.source.html" class="el_package">satellite.service</a> &gt; <span class="el_source">ConstellationService.java</span></div><h1>ConstellationService.java</h1><pre class="source lang-java linenums">package satellite.service;
+
+
+import org.springframework.stereotype.Service;
+import satellite.aspect.LogExecutionTime;
+import satellite.domain.Satellite;
+import satellite.domain.SatelliteConstellation;
+import satellite.repository.ConstellationRepository;
+
+@Service
+public class ConstellationService {
+    private final ConstellationRepository repository;
+
+<span class="fc" id="L14">    public ConstellationService(ConstellationRepository repository) {</span>
+<span class="fc" id="L15">        this.repository = repository;</span>
+<span class="fc" id="L16">    }</span>
+
+    public void createAndSaveConstellation(String name){
+<span class="fc" id="L19">        SatelliteConstellation constellation = new SatelliteConstellation(name);</span>
+<span class="fc" id="L20">        repository.addConstellation(constellation);</span>
+<span class="fc" id="L21">    }</span>
+
+    @LogExecutionTime
+    public void addSatelliteToConstellation(String constellationName, Satellite satelite) {
+<span class="fc" id="L25">        SatelliteConstellation constellation = repository.getConstellation(constellationName);</span>
+<span class="fc" id="L26">        constellation.addSatellite(satelite);</span>
+<span class="fc" id="L27">        System.out.printf(&quot;Добавлен спутник %s в Группировку %s \n&quot;,</span>
+<span class="fc" id="L28">                satelite.getName(),</span>
+<span class="fc" id="L29">                constellation.getConstellationName());</span>
+<span class="fc" id="L30">    }</span>
+
+
+    @LogExecutionTime
+    public void executeConstellationMission(String name){
+<span class="fc" id="L35">        SatelliteConstellation constellation = repository.getConstellation(name);</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (constellation != null) {</span>
+<span class="fc" id="L37">            System.out.println(&quot;\n=== ВЫПОЛНЕНИЕ МИССИЙ ДЛЯ ГРУППИРОВКИ: &quot; + name + &quot; ===&quot;) ;</span>
+<span class="fc" id="L38">            constellation.executeAllMission();</span>
+        } else {
+<span class="fc" id="L40">            System.out.printf(&quot;Предупреждение: Группировка %s не найдена. Миссия отменена.\n&quot;, name);</span>
+        }
+<span class="fc" id="L42">    }</span>
+
+    @LogExecutionTime
+    public void activateAllSatellite(String constellationName){
+<span class="fc" id="L46">        SatelliteConstellation constellation = repository.getConstellation(constellationName);</span>
+<span class="fc" id="L47">        System.out.printf(&quot;\nАктивация Спутников в Группировке %s &quot;, constellation.getConstellationName());</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        for (Satellite satelite : constellation.getSatelites()){</span>
+<span class="fc" id="L49">            satelite.activate();</span>
+<span class="fc" id="L50">        }</span>
+<span class="fc" id="L51">    }</span>
+
+    @LogExecutionTime
+    public void showConstellationStatus(String constellationName){
+<span class="nc" id="L55">        SatelliteConstellation constellation = repository.getConstellation(constellationName);</span>
+<span class="nc" id="L56">        System.out.printf(&quot;\n===СТАТУС ГРУППИРОВКИ: %s ====\n&quot;, constellationName);</span>
+<span class="nc" id="L57">        System.out.printf(&quot;Колличество спутников: %s\n&quot;, constellation.getSatelites().size());</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">        for (Satellite satelite : constellation.getSatelites()){</span>
+<span class="nc" id="L59">            System.out.println(satelite.getBaseDetails());</span>
+<span class="nc" id="L60">        }</span>
+<span class="nc" id="L61">    }</span>
+
+    public void removeSatellite(String conName, String satName){
+<span class="nc" id="L64">        var constelation = repository.getConstellation(conName);</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">        if (constelation == null){</span>
+<span class="nc" id="L66">            throw new RuntimeException(&quot;Нет группировки с таким названием&quot;);</span>
+        }
+<span class="nc" id="L68">        boolean removed = constelation.getSatelites().removeIf(s -&gt; s.getName().equals(satName));</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">        if (removed) {</span>
+<span class="nc" id="L70">            System.out.printf(&quot; Спутник %s успешно выведен из состава группировки %s\n&quot;,</span>
+                    satName, conName);
+        } else {
+<span class="nc" id="L73">            System.out.printf(&quot;Спутник %s не найден в группировке %s\n&quot;,</span>
+                    satName, conName);
+<span class="nc" id="L75">            throw new RuntimeException(&quot;Спутник не найден&quot;);</span>
+        }
+<span class="nc" id="L77">        System.out.println(&quot;Спутник &quot; + satName + &quot; выведен из эксплуатации в &quot; + conName);</span>
+<span class="nc" id="L78">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
