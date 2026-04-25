@@ -13,7 +13,6 @@ import satellite.service.ConstellationService;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
-
 @ExtendWith(MockitoExtension.class)
 public class ConstellationRepositoryMockTest {
 
@@ -24,20 +23,20 @@ public class ConstellationRepositoryMockTest {
     private ConstellationService service;
 
     @Test
-    @DisplayName("Вызов метода при добавлении группировки в репозиторий")
+    @DisplayName("Вызов save при добавлении группировки")
     void testServiceAddsConstellation(){
         service.createAndSaveConstellation("ЮрийГагарин7");
-        verify(repositoryMock, times(1))
-                .addConstellation(any(SatelliteConstellation.class));
+        verify(repositoryMock, times(1)).save(any(SatelliteConstellation.class));
     }
 
     @Test
-    @DisplayName("Возврат заготовленной группировки из Mock-объекта")
+    @DisplayName("Проверка существования через репозиторий")
     void testMockReturnValues() {
         String name = "Space1";
-        when(repositoryMock.containsConstellation(name)).thenReturn(true);
-        boolean exist = repositoryMock.containsConstellation(name);
+
+        when(repositoryMock.existsByConstellationName(name)).thenReturn(true);
+        boolean exist = repositoryMock.existsByConstellationName(name);
         assertTrue(exist);
-        verify(repositoryMock).containsConstellation(name);
+        verify(repositoryMock).existsByConstellationName(name);
     }
 }

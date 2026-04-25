@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="satellite.ConstellationRepositoryMockTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-11T09:26:31.777Z" hostname="admins-MacBook-Air.local" time="0.165">
+<testsuite name="satellite.ConstellationRepositoryMockTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-25T13:01:02.056Z" hostname="admins-Air" time="0.235">
   <properties/>
-  <testcase name="Возврат заготовленной группировки из Mock-объекта" classname="satellite.ConstellationRepositoryMockTest" time="0.158"/>
-  <testcase name="Вызов метода при добавлении группировки в репозиторий" classname="satellite.ConstellationRepositoryMockTest" time="0.004"/>
-  <system-out><![CDATA[]]></system-out>
+  <testcase name="Проверка существования через репозиторий" classname="satellite.ConstellationRepositoryMockTest" time="0.231"/>
+  <testcase name="Вызов save при добавлении группировки" classname="satellite.ConstellationRepositoryMockTest" time="0.003"/>
+  <system-out><![CDATA[Группировка ЮрийГагарин7 Сохранена в БД
+]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

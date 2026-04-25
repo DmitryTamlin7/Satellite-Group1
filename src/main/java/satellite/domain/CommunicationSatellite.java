@@ -1,11 +1,15 @@
 package satellite.domain;
 
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import lombok.*;
 
-@Data
-@EqualsAndHashCode(callSuper=false)
+@Entity
+@NoArgsConstructor
+@DiscriminatorValue("COMMUNICATION")
+@Getter
+@Setter
 public class CommunicationSatellite extends Satellite {
 
     private  double bandWidth;
@@ -16,7 +20,7 @@ public class CommunicationSatellite extends Satellite {
     }
 
     @Override
-    protected void performMission() {
+    public void performMission() {
         if (state.isActive()){
             System.out.printf("%s: Передача данных со скоростью %.1f Мбит/с\n", getName(), bandWidth);
             sendData(bandWidth);

@@ -11,41 +11,40 @@ import satellite.service.SpaceOperationCenterService;
  * Контроллер связывает запросы от HTTP с фасадом
  */
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/constellations")
 @RequiredArgsConstructor
 public class SpaceOperationController {
 
     private final SpaceOperationCenterService facade;
 
-    @PostMapping("/constellations")
+    @PostMapping
     public ResponseEntity<String> createConstellation(@RequestParam String name){
         facade.createConstellation(name);
         return ResponseEntity.ok("Группировка " + name + " Создана");
     }
 
-    @PostMapping("/add-satellites")
-    public ResponseEntity<Void> addSatellites(@RequestBody AddSatelliteRequest request){
+    @PostMapping("/satellites")
+    public ResponseEntity<String> addSatellites(@RequestBody AddSatelliteRequest request){
         facade.addSatellite(request);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok("Cпутник добавлен в группу");
     }
 
     @PostMapping("/missions")
-    public ResponseEntity<Void> executeMissions(@RequestBody MissionRequest request){
+    public ResponseEntity<String> executeMissions(@RequestBody MissionRequest request){
         facade.executeMission(request);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok("Миссия " + request.getConstellationName() + " Запущена");
     }
 
-    @GetMapping("/overview")
-    public ResponseEntity<String> getSystemOverview(@RequestParam String name) {
-         facade.getSystemStatus(name);
-        return ResponseEntity.ok().build();
+    @GetMapping("/{name}")
+    public ResponseEntity<String> getSystemOverview(@PathVariable String name) {
+        String status = facade.getSystemStatus(name);
+        return ResponseEntity.ok(status);
     }
-
-    @DeleteMapping("/constellations/{constellationName}/satellites/{satelliteName}")
-    public ResponseEntity<Void> decommissionSatellite(
+    @DeleteMapping("/{constellationName}/satellites/{satelliteName}")
+    public ResponseEntity<String> decommissionSatellite(
             @PathVariable String constellationName,
             @PathVariable String satelliteName) {
         facade.removeSatellite(constellationName, satelliteName);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok("Cпутник " + satelliteName + " из группировки " + constellationName + " выведен из эксплуатации" );
     }
 }

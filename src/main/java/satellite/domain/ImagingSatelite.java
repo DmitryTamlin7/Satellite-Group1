@@ -1,5 +1,16 @@
 package satellite.domain;
 
+
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@NoArgsConstructor
+@DiscriminatorValue("IMAGE")
+@Getter @Setter
 public class ImagingSatelite extends Satellite {
 
     private double resolution;
@@ -20,7 +31,7 @@ public class ImagingSatelite extends Satellite {
     }
 
     @Override
-    protected void performMission() {
+    public void performMission() {
         if (energy.getBatteryLevel() < 0.20){
             System.out.println("Сьемка невозмоджна аппарат имеет критический уровень заряда");
             deactivate();
@@ -29,7 +40,7 @@ public class ImagingSatelite extends Satellite {
             System.out.printf("%s: Сьемка территории с разрешением %.1f м.пиксель\n", getName(), getResolution());
             TakePhoto();
             consumeEnergy(0.08);
-        }else System.out.printf("❌ %s: сьемка невозможна - аппарат не активен\n", getName());
+        }else System.out.printf(" %s: сьемка невозможна - аппарат не активен\n", getName());
     }
 
     public void TakePhoto(){

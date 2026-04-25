@@ -1,11 +1,21 @@
 package satellite.domain;
 
-import lombok.Builder;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
 
-@Data
+
+@Entity
+@Table(name = "energy_systems")
+@Getter @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
 public class EnergySystem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private double batteryLevel;
     private double maxBattery;
     private double minBattery;

@@ -1,37 +1,53 @@
 package satellite.domain;
 
-import lombok.Data;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
-@Data
+
+@Entity
+@Table(name = "constellations")
+@Getter @Setter
+@NoArgsConstructor
 public class SatelliteConstellation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "name", unique = true, nullable = false)
     private String constellationName;
-    private List<Satellite> satelites;
+
+    @OneToMany(mappedBy = "constellation", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Satellite> satellites;
 
     public SatelliteConstellation(String constellationName) {
         this.constellationName = constellationName;
-        this.satelites = new ArrayList<>();
+        this.satellites = new ArrayList<>();
     }
 
-    public void addSatellite(Satellite satelite){
-        satelites.add(satelite);
+    public void addSatellite(Satellite satellite){
+        satellites.add(satellite);
+        satellite.setConstellation(this);
     }
 
     public void executeAllMission() {
         System.out.printf("\nВыполенение миссий Группировки %s\n",
                 constellationName.toUpperCase());
-        for (Satellite s : satelites){
+        for (Satellite s : satellites){
             s.performMission();
         }
     }
 
     public void ActivateAllSatellites(){
-        System.out.printf("\nАктивация спутников\n");
-        for (Satellite s : satelites){
+        System.out.println("\nАктивация спутников\n");
+        for (Satellite s : satellites){
             boolean activaited = s.activate();
             if (activaited){
                 System.out.printf("✅ %s: Активация успешна\n", s.getName());
@@ -41,17 +57,4 @@ public class SatelliteConstellation {
         }
     }
 
-    public String getSatellitesDetailedMultiline() {
-        return satelites.stream()
-                .map(Satellite::getBaseDetails)
-                .collect(Collectors.joining(",\n  ", "\n  ", "\n"));
-    }
-
-    public List<Satellite> getSatelites() {
-        return satelites;
-    }
-
-    public String getConstellationName() {
-        return constellationName;
-    }
 }

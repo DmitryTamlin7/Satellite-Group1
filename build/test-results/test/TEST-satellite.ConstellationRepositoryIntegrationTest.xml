@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="satellite.ConstellationRepositoryIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-04-11T09:26:31.231Z" hostname="admins-MacBook-Air.local" time="0.542">
+<testsuite name="satellite.ConstellationRepositoryIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-04-25T13:01:01.495Z" hostname="admins-Air" time="0.547">
   <properties/>
-  <testcase name="Полный тест: жизненный цикл группировки" classname="satellite.ConstellationRepositoryIntegrationTest" time="0.542"/>
-  <system-out><![CDATA[
+  <testcase name="Полный тест: жизненный цикл группировки" classname="satellite.ConstellationRepositoryIntegrationTest" time="0.547"/>
+  <system-out><![CDATA[16:00:58.326 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [satellite.ConstellationRepositoryIntegrationTest]: ConstellationRepositoryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:00:58.398 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration satellite.Main for test class satellite.ConstellationRepositoryIntegrationTest
+
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
@@ -11,22 +13,34 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.2.2)
 
-2026-04-11T12:26:30.079+03:00  INFO 29066 --- [    Test worker] s.ConstellationRepositoryIntegrationTest : Starting ConstellationRepositoryIntegrationTest using Java 21.0.10 with PID 29066 (started by admin in /Users/admin/SatelliteGroup)
-2026-04-11T12:26:30.080+03:00  INFO 29066 --- [    Test worker] s.ConstellationRepositoryIntegrationTest : No active profile set, falling back to 1 default profile: "default"
-2026-04-11T12:26:31.220+03:00  INFO 29066 --- [    Test worker] s.ConstellationRepositoryIntegrationTest : Started ConstellationRepositoryIntegrationTest in 1.338 seconds (process running for 2.177)
-Созранена группировка: Kalinka
-Добавлен спутник Пушкин в Группировку Kalinka 
-Метод addSatelliteToConstellation выполнен за 1 мс 
+2026-04-25T16:00:58.690+03:00  INFO 31672 --- [    Test worker] s.ConstellationRepositoryIntegrationTest : Starting ConstellationRepositoryIntegrationTest using Java 21.0.10 with PID 31672 (started by admin in /Users/admin/Desktop/БауманТех/Satellite/SatelliteGroup)
+2026-04-25T16:00:58.691+03:00  INFO 31672 --- [    Test worker] s.ConstellationRepositoryIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-04-25T16:00:59.142+03:00  INFO 31672 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-25T16:00:59.179+03:00  INFO 31672 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 32 ms. Found 2 JPA repository interfaces.
+2026-04-25T16:00:59.534+03:00  INFO 31672 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-25T16:00:59.641+03:00  INFO 31672 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2cf88ae1
+2026-04-25T16:00:59.642+03:00  INFO 31672 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-25T16:00:59.682+03:00  INFO 31672 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-25T16:00:59.725+03:00  INFO 31672 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-04-25T16:00:59.749+03:00  INFO 31672 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-25T16:00:59.928+03:00  INFO 31672 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-25T16:01:00.725+03:00  INFO 31672 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-25T16:01:00.727+03:00  INFO 31672 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-25T16:01:01.165+03:00  WARN 31672 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-25T16:01:01.485+03:00  INFO 31672 --- [    Test worker] s.ConstellationRepositoryIntegrationTest : Started ConstellationRepositoryIntegrationTest in 2.994 seconds (process running for 3.895)
+Hibernate: select sc1_0.id from constellations sc1_0 where sc1_0.name=? fetch first ? rows only
+Hibernate: insert into constellations (name) values (?)
+Группировка Kalinka Сохранена в БД
+Метод createAndSaveConstellation выполнен за 122 мс 
+Hibernate: select sc1_0.id,sc1_0.name from constellations sc1_0 where sc1_0.name=?
+Hibernate: insert into energy_systems (battery_level,criticle_level,max_battery,min_battery) values (?,?,?,?)
+Hibernate: insert into satellites (constellation_id,energy_id,name,is_active,band_width,satellite_type) values (?,?,?,?,?,'COMMUNICATION')
+Метод addSatelliteToGroup выполнен за 29 мс 
+Hibernate: select s1_0.id,s1_0.satellite_type,s1_0.constellation_id,s1_0.energy_id,s1_0.name,s1_0.is_active,s1_0.band_width,s1_0.photos_taken,s1_0.resolution from satellites s1_0 left join constellations c1_0 on c1_0.id=s1_0.constellation_id where c1_0.name=?
+Активация спутников из Kalinka
 
-Активация Спутников в Группировке Kalinka Метод activateAllSatellite выполнен за 0 мс 
-
-=== ВЫПОЛНЕНИЕ МИССИЙ ДЛЯ ГРУППИРОВКИ: Kalinka ===
-
-Выполенение миссий Группировки KALINKA
-Пушкин: Передача данных со скоростью 50,0 Мбит/с
-Пушкин: Отправил 50,0 Мбит данных!
-Метод executeConstellationMission выполнен за 1 мс 
-Интеграционный тест пройден успешно!
+Пушкин Успешно активирован
+Hibernate: select sc1_0.id,sc1_0.name from constellations sc1_0 where sc1_0.name=?
 ]]></system-out>
   <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/Users/admin/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.11/f9cb566608fbac6bc7bf54901a7aa11543a989ee/byte-buddy-agent-1.14.11.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning

@@ -1,23 +1,20 @@
 package satellite.domain;
 
+import jakarta.persistence.Embeddable;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Embeddable
+@Getter @Setter
+@NoArgsConstructor
 public class SatelliteState {
     private boolean isActive;
-
-    public SatelliteState() {
-        this.isActive = false;
-    }
-
-    public boolean isActive() {
-        return isActive;
-    }
 
     public void activate(){
         isActive = true;
     }
-
     public void deactivate(){
         isActive = false;
     }

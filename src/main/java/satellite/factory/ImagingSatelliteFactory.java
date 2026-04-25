@@ -11,8 +11,8 @@ import satellite.domain.SatelliteType;
 @Component
 public class ImagingSatelliteFactory implements SatelliteFactory {
 
-        @Override
-        public boolean isSatelliteTypeSupported(SatelliteType type){
+    @Override
+    public boolean isSatelliteTypeSupported(SatelliteType type){
             return type == SatelliteType.IMAGE;
         }
 
