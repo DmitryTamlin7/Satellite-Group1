@@ -31,6 +31,13 @@ public abstract class Satellite{
     @JoinColumn(name = "constellation_id")
     private SatelliteConstellation constellation;
 
+    @Column(name = "cpu_temperature")
+    private Double cpuTemperature;
+
+    @Column(name = "external_temperature")
+    private Double externalTemperature;
+
+
     public Satellite(String name, EnergySystem energy) {
         this.name = name;
         this.energy = energy;
