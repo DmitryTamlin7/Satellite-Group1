@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spacedb
+    username: postgres
+    password: Soadsvanpjz228123
+    driver-class-name: org.postgresql.Driver
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format-sql: true
+
+grpc:
+  client:
+    telemetry-service:
+      address: 'static://telemetry-service:9091'
+      negotiation-type: plaintext
