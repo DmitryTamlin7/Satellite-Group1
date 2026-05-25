@@ -44,6 +44,8 @@ dependencies {
     implementation("io.grpc:grpc-protobuf:1.62.2")
     implementation("io.grpc:grpc-stub:1.62.2")
     compileOnly("javax.annotation:javax.annotation-api:1.3.2")
+    implementation("org.springframework.kafka:spring-kafka")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
 
     implementation("jakarta.annotation:jakarta.annotation-api:2.1.1")
     compileOnly("javax.annotation:javax.annotation-api:1.3.2")
